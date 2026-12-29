@@ -8,6 +8,10 @@
 
 Tested with **ChatGPT Pro**. Plus and other plans have not been tested here. We do not know the minimum plan or whether all accounts have the required Sites, D1, MCP Events and Codex automation features. This repository contains the source, with no hosted account, active subscription or shared workspace.
 
+![Dot OS desktop preview with sample files and Codex chat](docs/screenshots/desktop-preview.jpg)
+
+*Actual local preview with sample data; live AI delivery is disabled.*
+
 ## What you can try
 
 - **Organize notes.** Search titles and text, create folders, import UTF-8 text files, mark favorites and restore items from the trash.
