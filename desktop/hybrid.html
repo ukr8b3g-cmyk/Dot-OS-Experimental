@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#22235d"><title>Dot OS · 連続応答の計測</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.65 system-ui,"Yu Gothic UI",sans-serif;color:#212442;background:#f4f5fd;--purple:#5946df;--dim:#646985}
+body{margin:0}h1,h2,p{margin:0}a{color:#5542c7;text-underline-offset:4px}
+header{background:#fff;border-bottom:1px solid #e1e4f2}
+nav,main{width:min(100% - 36px,940px);margin:auto}
+nav,.brand,.row,.buttons,.tag{display:flex;align-items:center;gap:12px}
+nav,.row{justify-content:space-between}nav{height:68px}nav a{font-size:.9rem;text-decoration:none}
+.brand{font-weight:750;font-size:1.22rem;letter-spacing:-.04em}
+.logo{width:8px;height:8px;border-radius:100%;background:#302768;box-shadow:11px 0 #8173ff,0 11px #302768,11px 11px #302768;transform:translate(0,-4px) rotate(-12deg);margin-right:12px}
+.tag{font-size:.85rem;color:var(--dim);letter-spacing:0;border-left:1px solid #dddff0;margin-left:5px;padding-left:15px}
+main{padding:32px 0}.hero{background:radial-gradient(ellipse at right top,#5657b1,#25275e 57%,#1d204c);color:#fff;border-radius:22px;padding:26px 30px;box-shadow:0 7px 18px #30245b14}
+h1{font-size:clamp(1.3rem,4.5vw,1.8rem);letter-spacing:-.04em;line-height:1.35}
+.hero p{margin:12px 0 21px;color:#e6e6ff;max-width:44em}
+#status{font-size:.88rem;color:#dcfff5;white-space:nowrap}
+.buttons{flex-wrap:wrap;gap:10px}
+button{background:white;color:#4533bb;font:inherit;font-weight:650;border:none;border-radius:11px;cursor:pointer;padding:10px 21px}
+button:enabled:hover{background:#eeecff}button:disabled{opacity:.55;cursor:default}
+#stop{border:1px solid #c6c8ec80;color:white;background:#ffffff10}
+#stop:enabled:hover{background:#ffffff20}#notice{font-size:.9rem;color:#f2f3ff}
+.head{margin:28px 0 13px;flex-wrap:wrap}h2{font-size:1.1rem}.head span,.note{color:var(--dim);font-size:.88rem}
+.panel{background:white;border-radius:18px;border:1px solid #e2e4f1;box-shadow:0 3px 14px #28275905;overflow:hidden}
+.entry{padding:22px 24px;display:grid;grid-template-columns:115px 1fr 135px;gap:9px 17px;align-items:center}
+.entry+.entry{border-top:1px solid #e7e8f4}
+.role{display:flex;gap:8px;align-items:center;font-weight:650}
+.pill{font:600 .86rem/1.7 system-ui;color:#4d46be;background:#edeafe;padding:1px 8px;border-radius:7px}
+.warm .pill{color:#077064;background:#dcf6f0}.q{font-size:1rem;font-weight:600;overflow-wrap:anywhere}.t{font-size:1.22rem;font-weight:680;text-align:right;font-variant-numeric:tabular-nums}
+.t small{font-size:.8rem;margin-left:4px;font-weight:500}
+.track{grid-column:2/4;display:flex;border-radius:5px;height:9px;background:#f1f2f9;overflow:hidden}
+.track i{display:block}.sub{grid-column:2/4;color:var(--dim);font-size:.86rem}
+.legend{display:flex;gap:8px 16px;flex-wrap:wrap;padding:13px 24px;color:#525977;font-size:.83rem;background:#fafaff;border-bottom:1px solid #e7e8f4}
+.legend span:before{content:"";display:inline-block;background:var(--c);width:10px;height:10px;border-radius:3px;margin-right:7px}
+#result{font-size:.96rem;line-height:1.8;background:#edeefc;padding:16px 23px;white-space:pre-line}
+.note{margin:12px 3px}details{padding:16px 22px;margin-top:20px}summary{font-weight:600;cursor:pointer}pre{font: .86rem/1.85 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+#err{margin-top:12px;color:#952420}
+@media(max-width:650px){.hero{padding:21px}.hero .row{flex-wrap:wrap;gap:6px}.entry{grid-template-columns:1fr 1fr;padding:16px 18px}.q{grid-column:1/-1;grid-row:2}.t{grid-column:2;grid-row:1}.sub,.track{grid-column:1/-1}.tag{padding-left:8px;margin:0;font-size:.78rem}.brand{gap:8px}main{padding-top:17px}.legend{padding:12px 16px}button{padding:10px 14px}}
+</style></head>
+<body>
+<header><nav><div class="brand"><span class="logo"></span>Dot OS <span class="tag">Phase 3.1</span></div><a href="/desktop">デスクトップ</a></nav></header>
+<main>
+<section class="hero">
+ <div class="row"><h1>連続応答の計測</h1><span id="status">接続確認中</span></div>
+ <p>1問目で Codex を起動し、続く2問は同じ実行中に渡します。開始後はこのタブを前面にしたまま、3問の回答をお待ちください。</p>
+ <div class="buttons"><button id="start" disabled>3問の計測を開始</button><button id="stop" disabled>中止</button><span id="notice" role="status"></span></div>
+</section>
+<div id="err" role="alert" hidden></div>
+<div class="row head"><h2>要求作成から表示確認まで</h2><span id="count">0 / 3 問</span></div>
+<section class="panel">
+ <div class="legend"><span style="--c:#8982e6">質問の取得まで</span><span style="--c:#4e3acc">取得から回答保存</span><span style="--c:#15b79d">保存から表示確認</span></div>
+ <div id="rows"></div><div id="result"></div>
+</section>
+<p class="note">待機は回答保存後、各回最大60秒です。中止しても通常の購読は維持されます。表示確認には通信時間も含み、問題間の待ち時間は含みません。</p>
+<details class="panel"><summary>計測記録と受信時刻（JST）</summary><pre id="detail"></pre></details>
+<p class="note">この試験は果物を選ぶ3問だけを扱います。利用枠の残量は測定しません。</p>
+</main><script src="/hybrid.js" defer></script></body></html>

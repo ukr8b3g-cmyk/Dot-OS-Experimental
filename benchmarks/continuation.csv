@@ -1,0 +1,8 @@
+route,group,step,path,created_to_fetch_s,fetch_to_save_s,save_to_ack_s,created_to_save_s,created_to_ack_s
+/hybrid,1,1,event,42.922,11.763,12.372,54.685,67.057
+/hybrid,1,2,continuation,0.708,3.085,1.038,3.793,4.831
+/hybrid,1,3,continuation,0.961,2.485,1.587,3.446,5.033
+/desktop,1,1,event,86.583,15.290,1.630,101.873,103.503
+/desktop,2,1,event,32.460,17.255,15.296,49.715,65.011
+/desktop,2,2,continuation,0.560,4.388,0.666,4.948,5.614
+/desktop,3,1,event,99.170,14.282,,113.452,

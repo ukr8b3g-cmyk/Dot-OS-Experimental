@@ -1,0 +1,7 @@
+CREATE TABLE desk_wait (
+  parent TEXT PRIMARY KEY NOT NULL,
+  next_id TEXT NOT NULL UNIQUE,
+  wait_ms INTEGER,
+  calls INTEGER NOT NULL DEFAULT 0,
+  last_ms INTEGER
+);

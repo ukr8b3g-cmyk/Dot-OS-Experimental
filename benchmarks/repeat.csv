@@ -1,0 +1,6 @@
+sample,kind,route,http,created_to_webhook_s,webhook_to_scheduled_s,scheduled_to_started_s,started_to_fetch_s,fetch_to_save_s,save_to_ack_s,created_to_fetch_s,created_to_save_s,created_to_ack_s
+1,quiz,/repeat,200,1.035,5.602,3.597,16.897,5.063,7.812,27.131,32.194,40.006
+2,quiz,/repeat,200,1.310,56.504,3.377,15.512,5.873,2.154,76.703,82.576,84.730
+3,quiz,/repeat,200,0.971,43.824,2.955,17.954,5.664,0.842,65.704,71.368,72.210
+4,text,/repeat,200,1.315,17.044,4.010,16.190,10.884,102.934,38.559,49.443,152.377
+5,text,/repeat,200,1.168,73.120,2.635,15.349,6.648,1.985,92.272,98.920,100.905

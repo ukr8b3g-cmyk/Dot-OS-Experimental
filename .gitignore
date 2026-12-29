@@ -1,0 +1,12 @@
+dist/
+site.tar.gz
+.env*
+.dev.vars*
+.openai/hosting.json
+.wrangler/
+node_modules/
+*.sqlite*
+*.db
+*.log
+*.pem
+*.key
